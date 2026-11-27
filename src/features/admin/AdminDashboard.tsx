@@ -12,6 +12,7 @@ import { listNotifications } from "@/services/notificationService"
 import { isOpenOrder, listOrders } from "@/services/orderService"
 import { listProducts, stockStatus } from "@/services/productService"
 import {
+  isOpenPurchaseOrder,
   listPurchaseOrders,
   receivedPurchaseAmount,
 } from "@/services/purchaseOrderService"
@@ -72,9 +73,7 @@ export function AdminDashboard({
     (p) => stockStatus(p) === "Out of Stock",
   ).length
   const openOrders = orders.filter(isOpenOrder)
-  const openPos = pos.filter(
-    (p) => !["Received", "Cancelled", "Rejected"].includes(p.status),
-  )
+  const openPos = pos.filter(isOpenPurchaseOrder)
   const totalRevenue = orders
     .filter((order) => order.status === "Completed")
     .reduce((total, order) => total + order.total, 0)

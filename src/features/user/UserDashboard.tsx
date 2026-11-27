@@ -7,7 +7,10 @@ import { useLoad } from "@/hooks/useLoad"
 import { formatDate } from "@/services/format"
 import { isOpenOrder, listOrders } from "@/services/orderService"
 import { listProducts, stockStatus } from "@/services/productService"
-import { listPurchaseOrders } from "@/services/purchaseOrderService"
+import {
+  isOpenPurchaseOrder,
+  listPurchaseOrders,
+} from "@/services/purchaseOrderService"
 import type { Notify, Order, PurchaseOrder, Product } from "@/types"
 
 type DashboardData = {
@@ -37,13 +40,7 @@ export function UserDashboard({ notify }: { notify: Notify }) {
     (o) => !o.isArchived && o.assignedTo === user?.id && isOpenOrder(o),
   )
 
-  // Replaced isOpenPo with the inline status check
-  const openPos = data.pos.filter(
-    (p) =>
-      p.status !== "Completed" &&
-      p.status !== "Cancelled" &&
-      p.status !== "Closed",
-  )
+  const openPos = data.pos.filter(isOpenPurchaseOrder)
 
   const lowStock = data.products.filter((p) => stockStatus(p) !== "In Stock")
   // Open POs with a date, soonest first

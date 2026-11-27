@@ -27,6 +27,16 @@ export const poStatuses = [
   "Cancelled",
 ]
 
+export const isOpenPurchaseOrder = (purchaseOrder: PurchaseOrder) =>
+  !purchaseOrder.isArchived &&
+  [
+    "Pending",
+    "Pending Approval",
+    "Approved",
+    "In transit",
+    "Partially Received",
+  ].includes(purchaseOrder.status)
+
 export function receivedPurchaseAmount(
   purchaseOrder: Pick<PurchaseOrder, "amount" | "quantity" | "receivedQuantity">,
 ): number {
